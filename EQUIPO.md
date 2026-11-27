@@ -4,9 +4,9 @@
 
 | # | Nombre | GitHub | Agente/Rol | Zona |
 |---|---|---|---|---|
-| 1 | _completar_ | _@usuario_ | **Agente A** — Datos/Backend | `lib/`, `supabase/`, `app/api/` |
-| 2 | _completar_ | _@usuario_ | **Agente B** — UI core | `app/page.tsx`, `app/rutas/**`, `app/layout.tsx`, `app/globals.css`, `components/` |
-| 3 | _completar_ | _@usuario_ | **Agente C** — UI secundaria + deploy | `app/reportar/**`, `app/admin/**`, `app/asistente/**`, `app/manifest.ts`, configs, `README.md`, `IA.md`, `docs/`, `prompts/` |
+| 1 | Marc | @manayraticona-dev | **Agente A** — Datos/Backend | `lib/`, `supabase/`, `app/api/` |
+| 2 | Jaime | @vdbghrs | **Agente B** — UI core | `app/page.tsx`, `app/rutas/**`, `app/layout.tsx`, `app/globals.css`, `components/` |
+| 3 | Michael | @Michael-Nino | **Agente C** — UI secundaria + deploy | `app/reportar/**`, `app/admin/**`, `app/asistente/**`, `app/manifest.ts`, configs, `README.md`, `IA.md`, `docs/`, `prompts/` |
 
 > Cada integrante commitea con **su propia cuenta de GitHub** (las bases permiten pedir sustentación de autoría).
 
