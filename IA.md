@@ -58,12 +58,12 @@ El registro completo está en **[`prompts/04_HISTORIAL_PROMPTS.md`](prompts/04_H
 | 7 | 27/11 ~14:05 | Claude Code | Leer bases/ideas del repo y mejorar docs | `BASES.md`, `IA.md`, README, historial |
 | 8 | 27/11 ~14:08 | Claude Code | Corregir prompts y docs según las bases y conciliar horarios | `AGENTS.md`, `prompts/00–03`, workflow, `.env.example`, `PROYECTO.md`, `BASES.md` |
 | 9 | 27/11 ~14:52 | Claude Code | Renombrar a PunoWave e integrar 6 mejoras (líneas, transbordos, calor, minutos ahorrados, radar nocturno, voz) sin GPS | `PROYECTO.md`, `AGENTS.md`, `prompts/00–03`, `README.md`, `IA.md` |
-| 10 | _—_ | _A_ | _Tipos + seed + routing + heuristics + schema + API_ | _pendiente_ |
-| 11 | _—_ | _B_ | _Home + mapa + rutas_ | _pendiente_ |
-| 12 | _—_ | _C_ | _Scaffold + reportes + admin + asistente + deploy_ | _pendiente_ |
-| 13 | _—_ | _opencode_ | _QA, correcciones y pitch_ | _pendiente_ |
+| 10 | 27/11 ~15:04–15:09 | Agente A | Tipos + seed + routing + heuristics + schema + API | `lib/`, `supabase/`, `app/api/` (commits `da02afb`, `e69c71e`, `8c397b3`) |
+| 11 | 27/11 ~15:20 | Agente B | UI core: layout, mapa, buscador, rutas y voz | `components/`, `app/page.tsx`, `app/rutas/` (commit `b26c633`) |
+| 12 | 27/11 ~15:27 | Agente C (opencode) | `/reportar`, `/admin`, `/asistente`, manifest e integración | `app/reportar/`, `app/admin/`, `app/asistente/`, `app/manifest.ts`, `public/icon.svg` |
+| 13 | _—_ | _opencode_ | _QA, deploy y pitch_ | _pendiente_ |
 
-> **Estado (27/11 14:08):** planificación completada y revisada contra las bases oficiales. Aún no hay scaffold ni código de la app.
+> **Estado (27/11 15:27):** scaffold, backend A y UI core B integrados; Agente C entrega reportes, admin, asistente y manifest. `pnpm build` compila. Pendiente: deploy en Vercel, URL pública, QA final y completar el historial con los prompts reales.
 >
 > Actualizar esta tabla y el archivo de historial a medida que avanza el desarrollo.
 
@@ -117,3 +117,11 @@ commit a las 3:55 pm (repartido entre A, B y C).
 ```
 
 **Resultado:** `PROYECTO.md` (secciones 2, 4, 5, 6, 7, 8 y 10), contrato en `AGENTS.md`, prompts `00–03`, `README.md` y este archivo. Aún no existían `lib/types.ts`, `lib/seed-data.ts` ni `supabase/schema.sql` (el Agente A los creará con el contrato nuevo).
+
+### Prompt 14 — Agente C: reportes, admin, asistente y manifest (opencode)
+
+> "Tú serás el agente 3 y haz ese trabajo."
+
+Se asumió la zona del **Agente C** (`app/reportar/**`, `app/admin/**`, `app/asistente/**`, `app/manifest.ts`, `public/icon.svg`, `README.md`, `IA.md`, `docs/`, `prompts/`). Se integró con la UI core del Agente B (`components/Map.tsx`, `components/useVoice.ts`, `components/Header.tsx`, paleta de `app/globals.css`) sin editar sus archivos.
+
+**Resultado:** formulario de reportes con geolocalización, clic en el mapa y tipo "última unidad"; panel admin con clave en `sessionStorage`, filtros y PATCH con `x-admin-password`; chat "Oye Chaski" con dictado y lectura en voz alta; manifest instalable e icono; documentación y checklist actualizados. `pnpm build` compila sin errores.

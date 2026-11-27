@@ -17,9 +17,9 @@ Actualizar en cada interacción relevante.
 | 10 | 14:52 | Claude Code | Renombrar a PunoWave, leer todo el repo e integrar las 6 mejoras (ver Prompt 10) | `PROYECTO.md`, `AGENTS.md`, `prompts/00–03`, `README.md`, `IA.md` |
 | 10a | 15:05 | Claude Code | "Sí, haz push y empieza con el scaffold" | Scaffold Next.js 15 + Tailwind + Leaflet + Supabase + lucide-react; `pnpm build` OK |
 | 10b | 15:25 | Claude Code (Agente A) | "Tú serás el usuario 1 encargado de los datos y backend" | `lib/` (types, seed-data, routing, heuristics, data, assistant), `supabase/schema.sql` + `seed.sql`, `app/api/*`; probado con curl |
-| 11 | _—_ | Agente B | Layout + home + mapa + rutas | _pendiente_ |
-| 12 | _—_ | Agente C | Scaffold + reportes + admin + asistente UI + deploy | _pendiente_ |
-| 13 | _—_ | opencode | QA, correcciones y pitch | _pendiente_ |
+| 11 | 15:20 | Agente B | UI core: layout, home, mapa, buscador con transbordos, rutas, radar y voz | `components/`, `app/page.tsx`, `app/rutas/` (commit `b26c633`) |
+| 12 | 15:27 | Agente C (opencode) | Reportes, admin, asistente con voz, manifest e integración con B | `app/reportar/`, `app/admin/`, `app/asistente/`, `app/manifest.ts`, `public/icon.svg` |
+| 13 | _—_ | opencode | QA, deploy y pitch | _pendiente_ |
 
 ## Prompts clave (texto)
 
@@ -55,5 +55,10 @@ Actualizar en cada interacción relevante.
 
 > Nota: este archivo se completa con los prompts reales usados en cada iteración.
 
-### Prompt 10 — PunoWave y las 6 mejoras (Claude Code)
+### Prompt 10c — PunoWave y las 6 mejoras (Claude Code)
 > "Lee todo el proyecto y demás archivos, tienes que cumplir con las bases y la temática, mejora el título, puedes ponerle "PunoWave". Haz mejoras de ideas para el proyecto." + prompt de mejoras (texto completo en `IA.md`, sección 4).
+
+### Prompt 14 — Agente C (opencode)
+> "Tú serás el agente 3 y haz ese trabajo."
+
+Se implementó la zona del Agente C: `/reportar` (tipo, descripción 1–300, ruta opcional, geolocalización, clic en el mapa de B y `ultima_unidad`), `/admin` (clave en `sessionStorage`, filtros, PATCH con `x-admin-password`, limpieza en 401), `/asistente` (chat, sugerencias, `useVoice` de B y lectura en voz alta), `app/manifest.ts` + `public/icon.svg`, y la actualización de `README.md`, `IA.md`, `docs/` y este historial.

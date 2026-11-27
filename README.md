@@ -10,8 +10,18 @@ Proyecto para **LA COPA SISTEMAS 2026** — Primera Competencia Universitaria de
 - [`BASES.md`](BASES.md) — resumen de bases, horario y criterios.
 - [`IA.md`](IA.md) — IA usada, skills e historial de prompts.
 - [`PROYECTO.md`](PROYECTO.md) — plan, arquitectura y limitaciones.
+- [`docs/PITCH.md`](docs/PITCH.md) — guion de demo y preguntas técnicas.
+- [`docs/TAREAS_MANUALES.md`](docs/TAREAS_MANUALES.md) — cuentas, claves y checklist de deploy.
+- [`docs/QA.md`](docs/QA.md) — verificaciones de build, API y pendientes manuales.
 
 > **URL publicada:** _completar al desplegar en Vercel_
+
+## Estado del desarrollo
+- Backend, base de datos y API: listos (rutas, reportes, planificador, heurísticas y asistente).
+- UI core: home con buscador y transbordos, mapa, rutas, radar nocturno y voz.
+- UI secundaria: `/reportar`, `/admin` y `/asistente` con copiloto "Oye Chaski".
+- PWA: `app/manifest.ts` e icono para instalar en el celular.
+- Deploy: pendiente de la URL pública en Vercel.
 
 ## Funcionalidades
 - **¿Qué línea tomo?** Línea 1/11/14/18/22 con número, color de combi, calles por donde pasa y última salida.
@@ -52,7 +62,18 @@ pnpm install
 cp .env.example .env.local   # completar variables
 pnpm dev
 ```
-Sin variables de Supabase la app funciona en modo demo con datos semilla (solo local).
+
+Sin variables de Supabase la app funciona en modo demo con datos semilla (solo local). Para el panel admin
+define `ADMIN_PASSWORD`; sin Gemini el asistente responde por reglas.
+
+Si pnpm bloquea la instalación por la política de paquetes recientes
+(`ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION`), usar:
+
+```bash
+pnpm install --config.minimumReleaseAge=0
+```
+
+Solo si confías en el `pnpm-lock.yaml` del equipo. Verificar el build con `pnpm build`.
 
 ## Deploy
 - Producción en **Vercel** (conectado a `main`).

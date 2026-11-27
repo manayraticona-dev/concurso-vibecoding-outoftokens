@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="PunoWave">
+  <rect width="512" height="512" rx="112" fill="#0e5a8a"/>
+  <path d="M64 336c40-34 80-34 120 0s80 34 120 0 80-34 144 0v56c-64-34-104-34-144 0s-80 34-120 0-80-34-120 0z" fill="#f3e7d3"/>
+  <path d="M64 280c40-34 80-34 120 0s80 34 120 0 80-34 144 0v32c-64-34-104-34-144 0s-80 34-120 0-80-34-120 0z" fill="#c2410c"/>
+  <rect x="136" y="120" width="240" height="132" rx="28" fill="#ffffff"/>
+  <rect x="160" y="144" width="192" height="48" rx="12" fill="#0e5a8a"/>
+  <circle cx="188" cy="252" r="20" fill="#1f2933"/>
+  <circle cx="324" cy="252" r="20" fill="#1f2933"/>
+  <circle cx="188" cy="252" r="8" fill="#f3e7d3"/>
+  <circle cx="324" cy="252" r="8" fill="#f3e7d3"/>
+</svg>

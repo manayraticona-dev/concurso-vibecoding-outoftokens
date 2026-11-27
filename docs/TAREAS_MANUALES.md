@@ -19,6 +19,18 @@ Sin clave de Gemini la app sigue funcionando (el asistente responde por reglas).
 
 Leaflet + OpenStreetMap y la Web Speech API **no necesitan clave**.
 
+### Si `pnpm install` se bloquea
+La política de paquetes recientes puede rechazar `lucide-react`, `postcss` o `@eslint-community/regexpp`
+(`ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION`). Para el entorno local del equipo:
+
+```bash
+pnpm install --config.minimumReleaseAge=0
+```
+
+Verificar que Vercel use una versión de pnpm compatible y que `pnpm build` termine sin errores. Si el
+build de Vercel falla por la misma política, definir la variable de entorno
+`PNPM_CONFIG_MINIMUM_RELEASE_AGE=0` o usar el comando de instalación con `--config.minimumReleaseAge=0`.
+
 ## 2. Máquina de cada integrante
 - [ ] Node 20+ y `pnpm` instalados (`npm i -g pnpm`).
 - [ ] `git config user.name` / `user.email` con **su propia cuenta de GitHub** (la autoría se verifica).
@@ -35,6 +47,9 @@ Leaflet + OpenStreetMap y la Web Speech API **no necesitan clave**.
 ## 4. Antes de la sustentación (4:00–5:00 pm)
 - [ ] Abrir la URL de Vercel en incógnito y en el celular.
 - [ ] Probar el flujo de demo: Salcedo → Alto Puno (transbordo), reporte nuevo, modo nocturno, "Oye Chaski".
+- [ ] Probar `/reportar` con "Usar mi ubicación" y con clic en el mapa; verificar el tipo "Última unidad".
+- [ ] Probar `/admin`: clave correcta, cambio de estado, filtros y limpieza al recibir 401.
+- [ ] Probar `/asistente`: chat escrito, sugerencias, dictado y lectura en voz alta.
 - [ ] Escribir la URL final en `README.md`.
 - [ ] Verificar que `IA.md` y `prompts/04_HISTORIAL_PROMPTS.md` tienen los prompts reales usados.
 - [ ] Que cada integrante sepa explicar su zona (verificación de autoría).
