@@ -136,6 +136,7 @@ export interface NightRadarItem { route_id: string; line_label: string; last_dep
 | POST | `/api/reports` | `Report` (status `pendiente`) | público, con validación |
 | POST | `/api/reports/[id]/confirm` | `Report` (+1 confirmación: "yo también lo veo") | público |
 | PATCH | `/api/reports/[id]` | `Report` (body `{ status }`) | header `x-admin-password` = `ADMIN_PASSWORD` |
+| GET | `/api/transport` | `{ routes, stops, schedules, bottlenecks, reports }` (para usar `lib/routing.ts` y `lib/heuristics.ts` en la UI) | público |
 | GET | `/api/plan?from=&to=` | `TripPlan[]` (directos y con 1 transbordo, mejor primero) | público |
 | POST | `/api/assistant` | `{ reply }` (body `{ message }`, máx. 500 caracteres) | público |
 
