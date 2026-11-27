@@ -6,6 +6,13 @@ Plataforma web colaborativa de información y reportes del transporte en la regi
 
 Proyecto para **LA COPA SISTEMAS 2026** — Primera Competencia Universitaria de Vibe Coding (UNAP, Puno). Equipo **Out of Tokens**.
 
+## Documentos para el jurado
+- [`BASES.md`](BASES.md) — resumen de bases, horario y criterios.
+- [`IA.md`](IA.md) — IA usada, skills e historial de prompts.
+- [`PROYECTO.md`](PROYECTO.md) — plan, arquitectura y limitaciones.
+
+> **URL publicada:** _completar al desplegar en Vercel_
+
 ## Funcionalidades
 - Mapa interactivo de rutas y paraderos (Leaflet + OpenStreetMap).
 - Buscador origen → destino con tarifa y duración estimada.

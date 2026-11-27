@@ -9,8 +9,8 @@ Documento exigido por las bases: **IA que usa**, **Skills utilizados** e **Histo
 ### Durante el desarrollo (asistentes de código)
 | Herramienta | Uso |
 |---|---|
-| **opencode** (agente CLI) | Generación de estructura, componentes, APIs, correcciones y documentación |
-| **Claude Code** | Apoyo en generación/revisión de código (integrantes) |
+| **Claude Code** (CLI, modelo Claude Sonnet 5.5) | Clonado del repo, lectura de bases, mejora de documentación, generación y revisión de código |
+| **opencode** (agente CLI) | Planificación inicial: estructura, arquitectura y prompts por agente |
 | **ChatGPT / Gemini** | Consultas puntuales y depuración (integrantes) |
 
 ### Dentro de la aplicación (runtime)
@@ -32,6 +32,8 @@ Documento exigido por las bases: **IA que usa**, **Skills utilizados** e **Histo
 - **Diseño UX/UI** — componentes shadcn/ui, responsive.
 - **Documentación automática** — README, plan y este archivo.
 - **QA asistido** — revisión de flujo principal y estados vacíos.
+- **Agentes en paralelo por zonas** — A (datos), B (UI core), C (UI secundaria + deploy) con reglas en `AGENTS.md`.
+- **Lectura de bases y trazabilidad** — resumen operativo en `BASES.md`.
 
 ---
 
@@ -47,5 +49,6 @@ El registro completo está en **[`prompts/04_HISTORIAL_PROMPTS.md`](prompts/04_H
 | 3 | _—_ | _A_ | _Schema + seed + API_ | _—_ |
 | 4 | _—_ | _B_ | _Home + mapa + rutas_ | _—_ |
 | 5 | _—_ | _C_ | _Reportes + admin + deploy_ | _—_ |
+| 6 | 27/11 ~14:05 | Claude Code | Leer bases/ideas del repo y mejorar docs | `BASES.md`, `IA.md`, README, historial |
 
 > Actualizar esta tabla y el archivo de historial a medida que avanza el desarrollo.
