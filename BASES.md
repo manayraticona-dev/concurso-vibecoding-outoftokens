@@ -26,7 +26,7 @@ Resumen de las bases oficiales (UNAP · Escuela Profesional de Ingeniería de Si
 |---|---|---|
 | Repositorio | 10% | Commits de los 3 en horario, README, `IA.md`, `prompts/` |
 | Funcionalidad | 15% | Mapa + buscador + reportes + asistente funcionando |
-| Creatividad e innovación | 15% | Chaski, datos locales, reportes con confirmaciones, IA |
+| Creatividad e innovación | 15% | PunoWave, "¿qué línea tomo?", transbordos, minutos ahorrados, radar nocturno, copiloto de voz |
 | Calidad técnica | 15% | TypeScript, capas separadas, zonas por agente |
 | Proyecto publicado | 15% | URL en Vercel desde temprano |
 | Uso efectivo de IA | 15% | `IA.md` + historial de prompts real |

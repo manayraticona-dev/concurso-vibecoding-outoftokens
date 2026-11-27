@@ -3,7 +3,7 @@
 > Pega primero `00_CONTEXTO.md` y luego este prompt.
 
 ```
-TU ROL: Agente B — UI core de Chaski.
+TU ROL: Agente B — UI core de PunoWave.
 
 ZONA EXCLUSIVA (solo editas aquí):
 - app/layout.tsx
@@ -20,7 +20,7 @@ fetch('/api/reports'). GET /api/routes/[id] devuelve { route, stops, schedules }
 TAREA (en este orden):
 1. Layout y design tokens (app/layout.tsx, app/globals.css):
    - Tailwind puro (sin shadcn/ui), íconos de lucide-react.
-   - Header con logo "Chaski" y nav: Inicio · Rutas · Reportar · Asistente · Admin
+   - Header con logo "PunoWave" y nav: Inicio · Rutas · Reportar · Asistente · Admin
      (menú hamburguesa en móvil).
    - Paleta andina moderna como variables CSS (terracota, azul lago Titicaca, arena),
      tipografía clara, mobile-first. lang="es" y metadata (title, description).
@@ -36,7 +36,7 @@ TAREA (en este orden):
    - polyline viene como [lat, lng]: se pasa directo a Leaflet, sin invertir.
    - C importará este componente en /reportar y /admin: mantén la API de props estable.
 3. Home (/):
-   - Hero con tagline "Tu ruta en Puno, sin vueltas".
+   - Hero con tagline "Surfea la ola del transporte en Puno".
    - SearchBox origen → destino (selects con lugares derivados de rutas/paraderos) que filtra
      rutas y muestra tarifa y duración; mensaje claro si no hay resultados.
    - Mapa con todas las rutas, tarjetas de rutas destacadas y 5 reportes recientes con botón
@@ -45,7 +45,20 @@ TAREA (en este orden):
 5. /rutas/[id]: detalle con mapa de la ruta, paraderos en orden, tarifa, duración, horarios
    y botón "Reportar" → /reportar?route_id=<id>. 404 amigable si no existe.
    (Next 15: `params` es una Promise → `const { id } = await params`.)
-6. Estados vacío, carga y error en todas las vistas.
+6. Mejoras (sin GPS; usa funciones puras de lib/routing.ts y lib/heuristics.ts de A, solo importar):
+   - M1 LineBadge: badge con número de línea + color de la combi y chips con corredores y última salida,
+     en /rutas, /rutas/[id] y resultados del buscador.
+   - M2 SearchBox + TripPlanCard: resultados directos y con 1 transbordo paso a paso
+     (Línea A -> paradero de transbordo -> espera -> Línea B -> tarifa total).
+   - M3 HeatLayer: círculos de calor de los bottlenecks sobre el mapa según getCongestion; en el detalle
+     de paradero mostrar el alterno (alt_walk_blocks cuadras, alt_tip).
+   - M4 SavingsBadge: destaca "te ahorras N min" usando minutesSaved.
+   - M5 NightRadar: modo nocturno manual + automático desde las 20:00; paraderos is_lit_safe cercanos y
+     líneas que siguen operando con minutos hasta su última salida.
+   - M6 useVoice.ts + VoiceButton.tsx: botón flotante de micrófono en Home con SpeechRecognition (es-PE/es-ES)
+     y speechSynthesis; oculta el micrófono si el navegador no lo soporta. Entregar useVoice ANTES de 2:45 pm
+     para que C lo use en /asistente.
+7. Estados vacío, carga y error en todas las vistas.
 
 NO edites lib/, app/api/, app/reportar, app/admin ni app/asistente.
 

@@ -3,7 +3,7 @@
 > Pega primero `00_CONTEXTO.md` y luego este prompt.
 
 ```
-TU ROL: Agente C — UI secundaria, integración, deploy y documentación de Chaski.
+TU ROL: Agente C — UI secundaria, integración, deploy y documentación de PunoWave.
 
 ZONA EXCLUSIVA (solo editas aquí):
 - app/reportar/page.tsx (+ componentes locales en app/reportar/)
@@ -26,6 +26,7 @@ TAREA (en este orden):
    - Botón "Usar mi ubicación" (navigator.geolocation) con fallback: clic en el mapa
      (usa components/Map de B) o centro de Puno por defecto.
    - Estados de carga, éxito (con enlace al inicio) y error.
+   - Tipo extra "Última unidad vista" (ultima_unidad) para alimentar el radar nocturno.
 3. /admin:
    - Pide la clave en pantalla y la guarda en sessionStorage (NO hay clave en el código).
    - Tabla/lista de reportes (GET /api/reports) con filtros por estado y tipo.
@@ -34,7 +35,9 @@ TAREA (en este orden):
 4. /asistente: chat con POST /api/assistant ({ message } → { reply }), historial en pantalla,
    3–4 sugerencias rápidas ("¿Cómo llego al Terminal Terrestre?", "¿Cuánto cuesta ir a Juliaca?",
    "¿Cómo voy a Sillustani?"), máximo 500 caracteres, indicador "escribiendo...".
-5. app/manifest.ts (nombre Chaski, colores de la paleta) para que se pueda instalar en el celular.
+   - Copiloto "Oye Chaski": usa useVoice/VoiceButton de components/ (los entrega B) para dictar la pregunta
+     y leer la respuesta en voz alta; el chat escrito sigue siendo la alternativa.
+5. app/manifest.ts (nombre PunoWave, colores de la paleta) para que se pueda instalar en el celular.
 6. Integración:
    - Verificar que las páginas de B cargan datos de la API de A.
    - Variables en Vercel: Supabase, SUPABASE_SERVICE_ROLE_KEY, GEMINI_API_KEY, GEMINI_MODEL,
@@ -42,7 +45,7 @@ TAREA (en este orden):
    - Verificar la URL en incógnito y en celular.
 7. Documentación:
    - README: descripción, stack, cómo correr y URL de producción.
-   - IA.md: IA usada, skills e historial de prompts (exigido por las bases).
+   - IA.md: IA usada, skills e historial de prompts (exigido por las bases), incluido el prompt de las 6 mejoras.
    - prompts/04_HISTORIAL_PROMPTS.md con los prompts REALES usados y su hora.
 8. QA final (antes de 3:55 pm): enlaces, responsive, textos en español, estados vacíos,
    `pnpm build` en main, deploy verde en Vercel.

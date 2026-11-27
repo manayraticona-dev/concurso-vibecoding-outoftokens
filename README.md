@@ -1,6 +1,6 @@
-# Chaski — Transporte en Puno
+# PunoWave — Transporte en Puno
 
-> **"Tu ruta en Puno, sin vueltas."**
+> **"Surfea la ola del transporte en Puno."**
 
 Plataforma web colaborativa de información y reportes del transporte en la región Puno: rutas urbanas, interprovinciales y turísticas, con mapa interactivo, buscador de rutas, reportes ciudadanos y asistente IA.
 
@@ -14,6 +14,15 @@ Proyecto para **LA COPA SISTEMAS 2026** — Primera Competencia Universitaria de
 > **URL publicada:** _completar al desplegar en Vercel_
 
 ## Funcionalidades
+- **¿Qué línea tomo?** Línea 1/11/14/18/22 con número, color de combi, calles por donde pasa y última salida.
+- **Transbordos sincronizados:** rutas directas o con 1 transbordo (paradero exacto, espera y tarifa combinada).
+- **Mapa de calor de hora punta** (Óvalo Ramón Castilla, Mercado Unión y Dignidad, Av. La Torre) y **paraderos alternos**.
+- **Minutos de vida ahorrados** en cada recomendación.
+- **Radar nocturno** (desde las 8:00 pm): últimas unidades y paraderos iluminados.
+- **"Oye Chaski":** copiloto de voz (Web Speech API) y chat escrito.
+- **Sin GPS en vehículos:** horarios referenciales + heurísticas + reportes de pasajeros.
+
+### Base del MVP
 - Mapa interactivo de rutas y paraderos (Leaflet + OpenStreetMap).
 - Buscador origen → destino con tarifa y duración estimada.
 - Detalle de ruta con paraderos y horarios.

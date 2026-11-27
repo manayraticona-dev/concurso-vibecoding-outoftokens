@@ -1,4 +1,4 @@
-# WORKFLOW DEL EQUIPO (3 agentes) — CHASKI
+# WORKFLOW DEL EQUIPO (3 agentes) — PUNOWAVE
 
 Objetivo: avanzar rápido SIN conflictos y con `main` siempre desplegable.
 Regla de oro: **cada agente toca su zona; se integra por ramas cortas.**

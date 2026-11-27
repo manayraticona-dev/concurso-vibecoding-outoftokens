@@ -1,4 +1,4 @@
-# HISTORIAL DE PROMPTS — Chaski
+# HISTORIAL DE PROMPTS — PunoWave
 
 Registro de los prompts usados durante el desarrollo (exigido por las bases).
 Actualizar en cada interacción relevante.
@@ -14,7 +14,8 @@ Actualizar en cada interacción relevante.
 | 7 | 14:04 | Claude Code | "Clona el repo y conéctate" | Repo clonado en `main` |
 | 8 | 14:05 | Claude Code | "Toma las bases del concurso, lee todas las ideas, mejora, haz push y crea el .md (IA, skills, historial)" | `BASES.md`, `IA.md` y README actualizados |
 | 9 | 14:08 | Claude Code | Corregir los prompts según las bases y hacer push | Prompts 00–03, `AGENTS.md`, workflow, `.env.example`, `PROYECTO.md`, `README.md`; horario conciliado 1:45–4:00 pm |
-| 10 | _—_ | Agente A | Tipos + seed + schema + API + asistente | _pendiente_ |
+| 10 | 14:52 | Claude Code | Renombrar a PunoWave, leer todo el repo e integrar las 6 mejoras (ver Prompt 10) | `PROYECTO.md`, `AGENTS.md`, `prompts/00–03`, `README.md`, `IA.md` |
+| 10b | _—_ | Agente A | Tipos + seed + schema + API + asistente | _pendiente_ |
 | 11 | _—_ | Agente B | Layout + home + mapa + rutas | _pendiente_ |
 | 12 | _—_ | Agente C | Scaffold + reportes + admin + asistente UI + deploy | _pendiente_ |
 | 13 | _—_ | opencode | QA, correcciones y pitch | _pendiente_ |
@@ -52,3 +53,6 @@ Actualizar en cada interacción relevante.
 > Ver `03_AGENTE_C_INTEGRACION.md`.
 
 > Nota: este archivo se completa con los prompts reales usados en cada iteración.
+
+### Prompt 10 — PunoWave y las 6 mejoras (Claude Code)
+> "Lee todo el proyecto y demás archivos, tienes que cumplir con las bases y la temática, mejora el título, puedes ponerle "PunoWave". Haz mejoras de ideas para el proyecto." + prompt de mejoras (texto completo en `IA.md`, sección 4).
