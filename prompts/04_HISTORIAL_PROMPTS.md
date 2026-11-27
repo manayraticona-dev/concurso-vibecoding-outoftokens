@@ -15,6 +15,7 @@ Actualizar en cada interacción relevante.
 | 8 | 14:05 | Claude Code | "Toma las bases del concurso, lee todas las ideas, mejora, haz push y crea el .md (IA, skills, historial)" | `BASES.md`, `IA.md` y README actualizados |
 | 9 | 14:08 | Claude Code | Corregir los prompts según las bases y hacer push | Prompts 00–03, `AGENTS.md`, workflow, `.env.example`, `PROYECTO.md`, `README.md`; horario conciliado 1:45–4:00 pm |
 | 10 | 14:52 | Claude Code | Renombrar a PunoWave, leer todo el repo e integrar las 6 mejoras (ver Prompt 10) | `PROYECTO.md`, `AGENTS.md`, `prompts/00–03`, `README.md`, `IA.md` |
+| 10a | 15:05 | Claude Code | "Sí, haz push y empieza con el scaffold" | Scaffold Next.js 15 + Tailwind + Leaflet + Supabase + lucide-react; `pnpm build` OK |
 | 10b | _—_ | Agente A | Tipos + seed + schema + API + asistente | _pendiente_ |
 | 11 | _—_ | Agente B | Layout + home + mapa + rutas | _pendiente_ |
 | 12 | _—_ | Agente C | Scaffold + reportes + admin + asistente UI + deploy | _pendiente_ |
