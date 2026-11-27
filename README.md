@@ -14,7 +14,7 @@ Proyecto para **LA COPA SISTEMAS 2026** — Primera Competencia Universitaria de
 - [`docs/TAREAS_MANUALES.md`](docs/TAREAS_MANUALES.md) — cuentas, claves y checklist de deploy.
 - [`docs/QA.md`](docs/QA.md) — verificaciones de build, API y pendientes manuales.
 
-> **URL publicada:** _completar al desplegar en Vercel_
+> **URL publicada:** <https://concurso-vibecoding-outoftokens.vercel.app>
 
 ## Estado del desarrollo
 - Backend, base de datos y API: listos (rutas, reportes, planificador, heurísticas y asistente).

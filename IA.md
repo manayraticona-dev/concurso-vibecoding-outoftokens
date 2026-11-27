@@ -61,7 +61,7 @@ El registro completo está en **[`prompts/04_HISTORIAL_PROMPTS.md`](prompts/04_H
 | 10 | 27/11 ~15:04–15:09 | Agente A | Tipos + seed + routing + heuristics + schema + API | `lib/`, `supabase/`, `app/api/` (commits `da02afb`, `e69c71e`, `8c397b3`) |
 | 11 | 27/11 ~15:20 | Agente B | UI core: layout, mapa, buscador, rutas y voz | `components/`, `app/page.tsx`, `app/rutas/` (commit `b26c633`) |
 | 12 | 27/11 ~15:27 | Agente C (opencode) | `/reportar`, `/admin`, `/asistente`, manifest e integración | `app/reportar/`, `app/admin/`, `app/asistente/`, `app/manifest.ts`, `public/icon.svg` |
-| 13 | _—_ | _opencode_ | _QA, deploy y pitch_ | _pendiente_ |
+| 13 | 27/11 ~16:05 | Claude Code (Agente A) | Conectar Supabase y Gemini reales, deploy en Vercel con la CLI y pruebas de punta a punta | Sitio publicado: https://concurso-vibecoding-outoftokens.vercel.app |
 
 > **Estado (27/11 15:27):** scaffold, backend A y UI core B integrados; Agente C entrega reportes, admin, asistente y manifest. `pnpm build` compila. Pendiente: deploy en Vercel, URL pública, QA final y completar el historial con los prompts reales.
 >
