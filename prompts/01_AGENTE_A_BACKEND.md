@@ -6,38 +6,70 @@
 TU ROL: Agente A — Datos/Backend de Chaski.
 
 ZONA EXCLUSIVA (solo editas aquí):
-- lib/            (supabase.ts, data.ts, types.ts, seed-data.ts)
-- supabase/       (schema.sql, seed.sql)
-- app/api/        (routes, reports, assistant)
-- types/          (si aplica)
+- lib/        (types.ts, seed-data.ts, supabase.ts, supabase-server.ts, data.ts, assistant.ts)
+- supabase/   (schema.sql, seed.sql)
+- app/api/    (routes, reports, assistant)
 
 TAREA (en este orden):
-1. Modelo de datos y SQL para Supabase:
-   routes(id, name, type, origin, destination, fare, duration_min, color, description, polyline jsonb)
-   stops(id, name, lat, lng, route_id)
-   reports(id, type, description, lat, lng, route_id, status, confirmations, created_at)
-   schedules(id, route_id, departure, days)
-   - type de ruta: urbano | interprovincial | turistico
-   - type de reporte: trafico | lleno | tarifa | accidente | bloqueo
-   - RLS abierto para demo (lectura/escritura anónima) y comentario de que es demo.
-2. Seed de Puno (20+ rutas y 30+ paraderos):
-   Urbanas: Puno–Alto Puno, Puno–Bellavista, Puno–Salcedo, Puno–Jayllihuaya, Puno–UNA.
-   Interprovinciales: Puno–Juliaca, Puno–Ilave, Puno–Azángaro, Puno–Huancané, Puno–Desaguadero.
-   Turísticas: Puno–Sillustani, Puno–Muelle Lago Titicaca, Puno–Islas Uros.
-   Paraderos: Terminal Terrestre, Plaza de Armas, Mercado Central, Bellavista, Alto Puno, UNA, Salcedo, Muelle.
-   Coordenadas aproximadas de Puno (-15.84, -70.02).
-3. lib/supabase.ts (cliente) y lib/data.ts (funciones: getRoutes, getRoute, getReports, createReport, updateReport).
-   - Si faltan variables de entorno, usar `seed-data.ts` como fallback en memoria.
-4. API routes (App Router):
-   - GET /api/routes
-   - GET /api/routes/[id]
-   - GET /api/reports
-   - POST /api/reports
-   - PATCH /api/reports/[id]
-   - POST /api/assistant  → usa Gemini si GEMINI_API_KEY existe; si no, responde por reglas
-     usando las rutas (ej. "¿cómo llego al Terminal?" → sugiere rutas).
-5. Tipos TypeScript exportados en lib/types.ts.
 
-ENTREGABLE: todos los archivos completos, con rutas exactas, y un resumen del contrato de API.
-No toques páginas ni componentes.
+1. PRIMERO (entregar antes de 2:05 pm, B y C dependen de esto):
+   a) lib/types.ts con EXACTAMENTE el contrato de AGENTS.md:
+      RouteType, ReportType, ReportStatus, LatLng = [lat, lng], Route, Stop (con order),
+      Schedule, Report, RouteDetail.
+   b) lib/seed-data.ts: export const routes, stops, schedules, reports (tipados).
+      - 13 rutas:
+        Urbanas: Puno–Alto Puno, Puno–Bellavista, Puno–Salcedo, Puno–Jayllihuaya, Puno–UNA.
+        Interprovinciales: Puno–Juliaca, Puno–Ilave, Puno–Azángaro, Puno–Huancané, Puno–Desaguadero.
+        Turísticas: Puno–Sillustani, Puno–Muelle Lago Titicaca, Puno–Islas Uros.
+      - 25+ paraderos (Terminal Terrestre, Plaza de Armas, Mercado Central, Bellavista,
+        Alto Puno, UNA Puno, Salcedo, Muelle, etc.), coordenadas aproximadas cerca de (-15.84, -70.02).
+        Las interprovinciales usan coordenadas aproximadas de cada ciudad destino.
+      - polyline: 4–8 puntos [lat, lng] por ruta.
+      - 2–4 horarios por ruta ('HH:MM', days 'L-D' / 'L-V' / 'S-D').
+      - 6 reportes de ejemplo con distintos tipos y estados.
+      - Tarifas realistas en soles (urbano ~S/ 1.00–1.50, interprovincial S/ 4–15).
+      Todo escrito desde cero durante el evento.
+
+2. supabase/schema.sql:
+   - Tablas routes, stops, schedules, reports (columnas = contrato; polyline jsonb;
+     created_at timestamptz default now(); confirmations int default 0;
+     status text default 'pendiente' con CHECK de los 3 valores; CHECK de type).
+   - RLS ACTIVADO:
+     * routes, stops, schedules: SELECT para anon.
+     * reports: SELECT e INSERT para anon (el INSERT solo con status 'pendiente' y confirmations 0).
+     * Sin UPDATE/DELETE para anon: los cambios de estado y confirmaciones se hacen desde
+       app/api con SUPABASE_SERVICE_ROLE_KEY.
+   - supabase/seed.sql generado a partir de los mismos datos de seed-data.ts.
+
+3. Clientes y capa de datos:
+   - lib/supabase.ts: cliente con NEXT_PUBLIC_SUPABASE_URL + ANON_KEY (o null si faltan).
+   - lib/supabase-server.ts: cliente con SERVICE_ROLE_KEY, importar SOLO desde app/api
+     (agrega `import 'server-only'` si el paquete existe; si no, coméntalo y pídelo a C).
+   - lib/data.ts: getRoutes, getRouteDetail, getReports(filters), createReport,
+     confirmReport, updateReportStatus.
+   - Fallback: si no hay variables de Supabase, las lecturas usan seed-data.ts y las
+     escrituras usan un arreglo en memoria con un console.warn("modo demo sin Supabase").
+     (En Vercel la memoria NO persiste entre requests: en producción Supabase es obligatorio.)
+
+4. API routes (App Router, Next 15: `params` es una Promise → `const { id } = await params`):
+   - GET  /api/routes                → Route[]
+   - GET  /api/routes/[id]           → RouteDetail | 404
+   - GET  /api/reports?status=&route_id= → Report[] (recientes primero, máx. 100)
+   - POST /api/reports               → valida type, description (1–300 caracteres),
+                                       lat/lng numéricos, route_id opcional → 201 Report
+   - POST /api/reports/[id]/confirm  → +1 confirmations → Report
+   - PATCH /api/reports/[id]         → exige header x-admin-password === process.env.ADMIN_PASSWORD
+                                       (si no coincide → 401); body { status } validado.
+   - POST /api/assistant             → body { message } (1–500 caracteres).
+       * Si hay GEMINI_API_KEY: llama a la API REST de Gemini con fetch (sin SDK) usando
+         process.env.GEMINI_MODEL ?? 'gemini-2.5-flash', timeout de 10 s (AbortController),
+         con un system prompt que incluya un resumen de las rutas (nombre, origen, destino,
+         tarifa, duración) y pida respuestas cortas en español sobre transporte en Puno.
+       * Si no hay key, hay error o timeout: respuesta por reglas (lib/assistant.ts) que busca
+         lugares mencionados en las rutas/paraderos y sugiere rutas con tarifa y duración.
+       * Responde siempre { reply }.
+   - Errores: { error: string } con 400/401/404/500.
+
+ENTREGABLE: todos los archivos completos con rutas exactas y un resumen del contrato de API.
+No toques páginas ni componentes. No instales dependencias (pídeselas a C).
 ```

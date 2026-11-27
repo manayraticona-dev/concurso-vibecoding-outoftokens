@@ -8,12 +8,16 @@ Actualizar en cada interacción relevante.
 | 1 | 13:55 | opencode | Analizar temática "Transporte en Puno", decidir stack, arquitectura, MVP y limitaciones | `PROYECTO.md` |
 | 2 | 13:56 | opencode | Definir workflow, reglas y división de tareas para 3 agentes | `AGENTS.md`, `EQUIPO.md`, `EQUIPO_WORKFLOW.md` |
 | 3 | 13:57 | opencode | Crear prompts por agente y documento IA | `prompts/00–03`, `IA.md` |
-| 3b | 14:04 | Claude Code | "Clona el repo y conéctate" | Repo clonado en `main` |
-| 3c | 14:05 | Claude Code | "Toma las bases del concurso, lee todas las ideas, mejora, haz push y crea el .md (IA, skills, historial)" | `BASES.md`, `IA.md` y README actualizados |
-| 4 | _—_ | Agente A | Schema + seed + API + asistente | _pendiente_ |
-| 5 | _—_ | Agente B | Layout + home + mapa + rutas | _pendiente_ |
-| 6 | _—_ | Agente C | Reportes + admin + asistente UI + deploy | _pendiente_ |
-| 7 | _—_ | opencode | QA, correcciones y pitch | _pendiente_ |
+| 4 | 13:58 | Claude Code | Revisar el repo y actualizar el reporte de IA | `IA.md` y este historial sincronizados |
+| 5 | 14:00 | Claude Code | Analizar todo el repo y encontrar puntos de mejora | 17 hallazgos priorizados |
+| 6 | 14:02 | Claude Code | Contrastar con el PDF "Reglas Concurso de Vibe Coding_final" | Horario de commits de las reglas finales: 1:45–4:15 pm |
+| 7 | 14:04 | Claude Code | "Clona el repo y conéctate" | Repo clonado en `main` |
+| 8 | 14:05 | Claude Code | "Toma las bases del concurso, lee todas las ideas, mejora, haz push y crea el .md (IA, skills, historial)" | `BASES.md`, `IA.md` y README actualizados |
+| 9 | 14:08 | Claude Code | Corregir los prompts según las bases y hacer push | Prompts 00–03, `AGENTS.md`, workflow, `.env.example`, `PROYECTO.md`, `README.md`; horario conciliado 1:45–4:00 pm |
+| 10 | _—_ | Agente A | Tipos + seed + schema + API + asistente | _pendiente_ |
+| 11 | _—_ | Agente B | Layout + home + mapa + rutas | _pendiente_ |
+| 12 | _—_ | Agente C | Scaffold + reportes + admin + asistente UI + deploy | _pendiente_ |
+| 13 | _—_ | opencode | QA, correcciones y pitch | _pendiente_ |
 
 ## Prompts clave (texto)
 
@@ -23,13 +27,28 @@ Actualizar en cada interacción relevante.
 ### Prompt 2 — Workflow
 > "Define workflow y AGENTS.md, divide tareas para 3 agentes, guarda los prompts en una carpeta aparte."
 
-### Prompt 3 — Backend
+### Prompt 3 — Prompts por agente
+> "Crea los prompts para cada agente (contexto compartido + A/B/C) y el documento IA.md."
+
+### Prompt 4 — Actualización del reporte (Claude Code)
+> "ACTUALIZA EL REPORT" → se revisó el repo y se sincronizaron `IA.md` y este historial.
+
+### Prompt 5 — Análisis (Claude Code)
+> "ANALIZA TODO ENCUENTRA LOS PUNTOS DE MEJORA" → hallazgos: clave admin expuesta (`NEXT_PUBLIC_`), RLS abierto, scaffold que pisa docs, contrato sin formato de `polyline`/estados/horarios/confirmaciones, fallback en memoria inválido en Vercel, modelo Gemini retirado, squash merge que borra autoría, contradicciones de zonas, shadcn sin setup, PWA sin plan.
+
+### Prompt 6 — Bases oficiales (Claude Code)
+> Se entregó el PDF "Reglas Concurso de Vibe Coding" → horario de commits 1:45–4:15 pm (las bases generales dicen 1:30–4:00; el equipo opera en 1:45–4:00); requisitos de `IA.md` verificados.
+
+### Prompt 7 — Corrección de prompts (Claude Code)
+> "SI, CORRIGE LOS PROMPTS DEPENDIENDO A LAS BASES ACTUALES Y HAS UN PUSH" → prompts 00–03 reescritos con contrato completo, seguridad, orden de dependencias y horario oficial.
+
+### Prompt 8 — Backend
 > Ver `01_AGENTE_A_BACKEND.md`.
 
-### Prompt 4 — Frontend
+### Prompt 9 — Frontend
 > Ver `02_AGENTE_B_FRONTEND.md`.
 
-### Prompt 5 — Integración
+### Prompt 10 — Integración
 > Ver `03_AGENTE_C_INTEGRACION.md`.
 
 > Nota: este archivo se completa con los prompts reales usados en cada iteración.

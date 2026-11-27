@@ -13,7 +13,10 @@ Resumen de las bases oficiales (UNAP · Escuela Profesional de Ingeniería de Si
 ## Reglas
 - IA generativa permitida (uso libre). Lenguajes, frameworks y librerías open source libres.
 - **Prohibido** código o proyectos previos al evento: todo el código se escribe en horario oficial (se verifica GitHub).
-- **Solo se aceptan commits entre 1:30 pm y 4:00 pm.**
+- **Horario de commits (dos fuentes):**
+  - Bases generales: desarrollo y commits **1:30–4:00 pm**.
+  - PDF "Reglas Concurso de Vibe Coding_final": commits **1:45–4:15 pm**.
+  - **Regla del equipo:** commitear solo en la intersección **1:45–4:00 pm**, último commit **3:55 pm**. Así cumplimos ambas versiones.
 - El GitHub debe contener un `.md` con: **IA usada**, **Skills utilizados** e **Historial de prompts** → ver [`IA.md`](IA.md).
 - El jurado puede pedir sustentación técnica del proceso como verificación de autoría.
 - Descalificación: plagio/código previo, conducta antideportiva, incumplir horarios, herramientas no autorizadas.
