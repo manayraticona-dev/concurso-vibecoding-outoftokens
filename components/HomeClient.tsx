@@ -112,13 +112,14 @@ export default function HomeClient({ data }: { data: TransportData }) {
           <button
             type="button"
             aria-label="Invertir origen y destino"
-            className="hidden items-center justify-center rounded-lg bg-white/15 px-3 hover:bg-white/25 md:flex"
+            className="flex items-center justify-center gap-2 rounded-lg bg-white/15 px-3 py-2 text-sm hover:bg-white/25 md:py-0"
             onClick={() => {
               setFrom(to)
               setTo(from)
             }}
           >
-            <ArrowRightLeft className="h-5 w-5" />
+            <ArrowRightLeft className="h-5 w-5 rotate-90 md:rotate-0" />
+            <span className="md:hidden">Invertir</span>
           </button>
           <select
             aria-label="Destino"
