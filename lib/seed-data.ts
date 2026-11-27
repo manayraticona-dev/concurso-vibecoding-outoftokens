@@ -240,6 +240,7 @@ const defs: RouteDef[] = [
     stops: [
       ['Terminal Terrestre', -15.8326, -70.0204, { lit: true }],
       ['Mercado Central', -15.8418, -70.0265],
+      ['Plaza de Armas', -15.8402, -70.0283, { lit: true }],
       [
         'Óvalo Ramón Castilla',
         -15.8385,
