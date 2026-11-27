@@ -1,26 +1,57 @@
 @import "tailwindcss";
 
+/* PunoWave — paleta andina moderna: terracota, azul lago Titicaca, arena */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #faf6ef;
+  --surface: #ffffff;
+  --foreground: #1f2933;
+  --muted: #6b7280;
+  --border: #e7dccb;
+  --terracota: #c2410c;
+  --terracota-dark: #9a3412;
+  --lago: #0e5a8a;
+  --lago-dark: #0b4468;
+  --arena: #f3e7d3;
+  --ok: #15803d;
+  --warn: #b45309;
+  --danger: #b91c1c;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-terracota: var(--terracota);
+  --color-terracota-dark: var(--terracota-dark);
+  --color-lago: var(--lago);
+  --color-lago-dark: var(--lago-dark);
+  --color-arena: var(--arena);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-danger: var(--danger);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Modo nocturno (radar nocturno): se activa con data-night="true" en <html> */
+html[data-night="true"] {
+  --background: #0f172a;
+  --surface: #1e293b;
+  --foreground: #e2e8f0;
+  --muted: #94a3b8;
+  --border: #334155;
+  --arena: #1e293b;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+.leaflet-container {
+  border-radius: 0.75rem;
+  z-index: 0;
 }
